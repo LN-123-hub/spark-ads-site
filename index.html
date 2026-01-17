@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spark Ads | Intelligent Performance Marketing</title>
+  <meta name="description" content="Spark Ads｜全球化 CPI / CPA 效果广告平台，数据驱动，智能投放。" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #05070f;
+      --bg-panel: #0b1020;
+      --primary: #6cf2c2;
+      --accent: #6aa6ff;
+      --text-main: #e5e7eb;
+      --text-sub: #94a3b8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont;
+      background: radial-gradient(1200px 600px at 20% -10%, #0f1b3d, transparent), var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ---------- NAV ---------- */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(5,7,15,0.55);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 16px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      font-weight: 900; letter-spacing: 0.5px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      color: transparent;
+      font-size: 20px;
+    }
+    .nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--text-sub); align-items: center; }
+    .nav-links a:hover { color: #fff; }
+
+    /* ---------- LANGUAGE SWITCH ---------- */
+    .lang-switch {
+      cursor: pointer;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.15);
+      font-size: 12px;
+      color: #fff;
+      transition: background .3s;
+      user-select: none;
+    }
+    .lang-switch:hover { background: rgba(255,255,255,0.08); }
+
+    /* ---------- HERO ---------- */
+    header {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(600px 400px at 70% 20%, rgba(108,166,255,0.18), transparent),
+        radial-gradient(500px 300px at 20% 80%, rgba(108,242,194,0.18), transparent);
+      z-index: -1;
+    }
+
+    .hero {
+      max-width: 1280px; margin: 0 auto; padding: 0 32px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 5vw, 72px);
+      line-height: 1.05;
+      font-weight: 900;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--text-sub);
+      max-width: 560px;
+    }
+
+    .hero-metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 48px;
+    }
+    .metric {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+    .metric strong { font-size: 28px; display: block; margin-bottom: 6px; }
+    .metric span { font-size: 13px; color: var(--text-sub); }
+
+    /* ---------- SECTIONS ---------- */
+    section {
+      padding: 160px 32px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    section h2 {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+
+    section > p {
+      max-width: 720px;
+      color: var(--text-sub);
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 80px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border-radius: 24px;
+      padding: 36px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform .6s cubic-bezier(.16,1,.3,1);
+    }
+
+    .card:hover { transform: translateY(-10px); }
+
+    .card h3 { font-size: 20px; margin-bottom: 14px; }
+    .card p { font-size: 14px; line-height: 1.8; color: var(--text-sub); }
+
+    /* ---------- FOOTER / CONTACT CTA ---------- */
+    footer {
+      padding: 120px 32px;
+      background: linear-gradient(180deg, transparent, #020617);
+      text-align: center;
+    }
+
+    .contact-cta {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 40px;
+      border-radius: 32px;
+      background:
+        radial-gradient(600px 300px at 50% 0%, rgba(108,166,255,0.25), transparent),
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    footer h3 { font-size: 32px; margin-bottom: 14px; font-weight: 900; }
+    footer p { color: var(--text-sub); font-size: 15px; }
+
+    .contact-box {
+      margin-top: 32px;
+      padding: 26px;
+      border-radius: 20px;
+      background: rgba(5,7,15,0.8);
+      border: 1px solid rgba(108,242,194,0.35);
+      display: inline-block;
+      min-width: min(680px, 100%);
+    }
+
+    .contact-label { font-size: 12px; color: var(--text-sub); margin-bottom: 8px; letter-spacing: .3px; }
+
+    .contact-email {
+      font-size: 24px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      color: transparent;
+      word-break: break-all;
+    }
+
+    .contact-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: rgba(148, 163, 184, 0.9);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 36px; }
+      section { padding: 120px 24px; }
+      .nav-inner { padding: 14px 18px; }
+      .nav-links { gap: 16px; }
+      .hero-metrics { grid-template-columns: 1fr; }
+      footer { padding: 90px 20px; }
+      .contact-cta { padding: 56px 22px; }
+      .contact-email { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Spark Ads</div>
+    <div class="nav-links">
+      <a href="#home" data-i18n="nav_home">Home</a>
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#services" data-i18n="nav_services">Solutions</a>
+      <a href="#cases" data-i18n="nav_cases">Cases</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <span class="lang-switch" id="langToggle" role="button" aria-label="Toggle language">EN / 中文</span>
+    </div>
+  </div>
+</nav>
+
+<header id="home">
+  <div class="hero-bg"></div>
+  <div class="hero">
+    <div>
+      <h1 data-i18n="hero_title">Intelligent Ads<br><span>Built for Global Growth</span></h1>
+      <p data-i18n="hero_desc">
+        Spark Ads leverages AI-driven optimization and premium in-app traffic
+        to deliver high-performance CPI &amp; CPA campaigns across North America,
+        Latin America and Europe.
+      </p>
+
+      <div class="hero-metrics">
+        <div class="metric"><strong>3×</strong><span data-i18n="metric_roi">Average ROI</span></div>
+        <div class="metric"><strong>40%</strong><span data-i18n="metric_cvr">CVR Increase</span></div>
+        <div class="metric"><strong>Global</strong><span data-i18n="metric_global">Premium Traffic</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <h2 data-i18n="services_title">Performance Solutions</h2>
+  <p data-i18n="services_desc">
+    From CPI-based app installs to CPA-driven user actions, Spark Ads
+    delivers data-backed, scalable advertising solutions tailored for
+    high-growth verticals.
+  </p>
+  <div class="cards">
+    <div class="card"><h3 data-i18n="card1_title">CPI / CPA Delivery</h3><p data-i18n="card1_desc">Precision user acquisition with measurable performance outcomes.</p></div>
+    <div class="card"><h3 data-i18n="card2_title">Global Traffic Reach</h3><p data-i18n="card2_desc">High-quality inventory across NA, LATAM and EU markets.</p></div>
+    <div class="card"><h3 data-i18n="card3_title">Vertical Expertise</h3><p data-i18n="card3_desc">Gaming, Finance, Gambling and other performance-driven industries.</p></div>
+  </div>
+</section>
+
+<!-- Reserved anchors for nav (expand later without breaking links) -->
+<section id="about" style="padding-top:0; padding-bottom:0; max-width:0; height:0; overflow:hidden" aria-hidden="true"></section>
+<section id="cases" style="padding-top:0; padding-bottom:0; max-width:0; height:0; overflow:hidden" aria-hidden="true"></section>
+
+<footer id="contact">
+  <div class="contact-cta">
+    <h3 data-i18n="contact_title">Let’s Build Your Next Growth Engine</h3>
+    <p data-i18n="contact_desc">Ready to scale with precision performance marketing?</p>
+    <div class="contact-box">
+      <div class="contact-label" data-i18n="contact_label">Business Email</div>
+      <div class="contact-email" id="contactEmail">zephyr.deng@spaskads.ltd</div>
+      <div class="contact-hint" data-i18n="contact_hint">Click the email to copy.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Animations (GSAP)
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from('.hero h1', { y: 80, opacity: 0, duration: 1.2, ease: 'power4.out' });
+    gsap.from('.hero p', { y: 60, opacity: 0, delay: .2, duration: 1, ease: 'power3.out' });
+    gsap.from('.metric', { y: 40, opacity: 0, stagger: .15, delay: .4, duration: .8 });
+
+    gsap.utils.toArray('.card').forEach(card => {
+      gsap.from(card, {
+        scrollTrigger: { trigger: card, start: 'top 85%' },
+        y: 80, opacity: 0, duration: 1, ease: 'power3.out'
+      });
+    });
+  }
+</script>
+
+<script>
+  // i18n (Instant toggle, no refresh)
+  const i18n = {
+    en: {
+      nav_home: 'Home', nav_about: 'About', nav_services: 'Solutions', nav_cases: 'Cases', nav_contact: 'Contact',
+      hero_title: 'Intelligent Ads<br><span>Built for Global Growth</span>',
+      hero_desc: 'Spark Ads leverages AI-driven optimization and premium in-app traffic to deliver high-performance CPI &amp; CPA campaigns across North America, Latin America and Europe.',
+      metric_roi: 'Average ROI', metric_cvr: 'CVR Increase', metric_global: 'Premium Traffic',
+      services_title: 'Performance Solutions',
+      services_desc: 'From CPI-based app installs to CPA-driven user actions, Spark Ads delivers data-backed, scalable advertising solutions tailored for high-growth verticals.',
+      card1_title: 'CPI / CPA Delivery', card1_desc: 'Precision user acquisition with measurable performance outcomes.',
+      card2_title: 'Global Traffic Reach', card2_desc: 'High-quality inventory across NA, LATAM and EU markets.',
+      card3_title: 'Vertical Expertise', card3_desc: 'Gaming, Finance, Gambling and other performance-driven industries.',
+      contact_title: 'Let’s Build Your Next Growth Engine',
+      contact_desc: 'Ready to scale with precision performance marketing?',
+      contact_label: 'Business Email',
+      contact_hint: 'Click the email to copy.'
+    },
+    zh: {
+      nav_home: '首页', nav_about: '关于我们', nav_services: '解决方案', nav_cases: '成功案例', nav_contact: '联系我们',
+      hero_title: '智慧广告<br><span>驱动全球增长</span>',
+      hero_desc: 'Spark Ads 以 AI 驱动的广告优化能力和优质 in-app 流量资源，为北美、拉美、欧洲市场提供高效、可控的 CPI / CPA 投放解决方案。',
+      metric_roi: '平均 ROI', metric_cvr: '转化率提升', metric_global: '全球优质流量',
+      services_title: '效果广告解决方案',
+      services_desc: '从应用安装到行为转化，Spark Ads 提供以数据为核心、可规模化的效果广告方案，助力高增长行业持续放量。',
+      card1_title: '精准 CPI / CPA 交付', card1_desc: '以效果为导向的用户获取，确保每一次转化都具备真实价值。',
+      card2_title: '全球流量覆盖', card2_desc: '深耕北美、拉美、欧洲市场的高质量广告流量资源。',
+      card3_title: '行业深度经验', card3_desc: '游戏、金融、博彩等高性能导向行业的成熟投放能力。',
+      contact_title: '开启你的下一阶段增长',
+      contact_desc: '用精准、可控的效果广告，放大你的业务潜力。',
+      contact_label: '商务邮箱',
+      contact_hint: '点击邮箱可一键复制。'
+    }
+  };
+
+  let currentLang = 'en';
+
+  function render(lang) {
+    const dict = i18n[lang] || i18n.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.innerHTML = dict[key];
+    });
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  }
+
+  function setupLanguageToggle() {
+    const toggle = document.getElementById('langToggle');
+    if (!toggle) return;
+
+    toggle.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'zh' : 'en';
+      render(currentLang);
+    });
+  }
+
+  // Small UX: click to copy email
+  function setupCopyEmail() {
+    const emailEl = document.getElementById('contactEmail');
+    if (!emailEl) return;
+
+    emailEl.style.cursor = 'pointer';
+    emailEl.title = 'Click to copy';
+
+    emailEl.addEventListener('click', async () => {
+      const text = emailEl.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        // Fallback
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  // Basic tests (console.assert)
+  function runTests() {
+    const t = (cond, msg) => console.assert(cond, msg);
+
+    const heroTitle = document.querySelector('[data-i18n="hero_title"]');
+    const contactLabel = document.querySelector('[data-i18n="contact_label"]');
+    const toggle = document.getElementById('langToggle');
+
+    t(!!toggle, 'Test: lang toggle exists');
+    t(!!heroTitle, 'Test: hero title exists');
+    t(!!contactLabel, 'Test: contact label exists');
+
+    render('en');
+    t(heroTitle && heroTitle.innerHTML.includes('Intelligent'), 'Test: EN render works');
+
+    render('zh');
+    t(heroTitle && heroTitle.innerHTML.includes('智慧广告'), 'Test: ZH render works');
+
+    // Restore default
+    render(currentLang);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Default language behavior is not fully specified; using EN by default.
+    // If you want to default to Chinese or auto-detect, tell me your preference.
+    render(currentLang);
+    setupLanguageToggle();
+    setupCopyEmail();
+    runTests();
+  });
+</script>
+
+</body>
+</html>
+
